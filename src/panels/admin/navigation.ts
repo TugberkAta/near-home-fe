@@ -1,11 +1,4 @@
-import {
-  ChartNoAxesColumn,
-  Flag,
-  List,
-  SlidersHorizontal,
-  Users,
-  Wrench,
-} from "lucide-react";
+import { ChartNoAxesColumn, Flag, List, Users } from "lucide-react";
 import type { NavSection } from "@/panels/types";
 import { paths } from "@/utils/paths";
 
@@ -40,12 +33,6 @@ export const adminSidebarNavigation: NavSection[] = [
         url: paths.admin.users,
         icon: Users,
         requires: "super_admin",
-      },
-      { title: "Providers", url: paths.admin.providers, icon: Wrench },
-      {
-        title: "Configuration",
-        url: paths.admin.configuration,
-        icon: SlidersHorizontal,
       },
     ],
   },

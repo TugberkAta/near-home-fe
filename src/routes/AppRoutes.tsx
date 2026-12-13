@@ -1,9 +1,7 @@
 import { Navigate, Outlet, Route, Routes } from "react-router-dom";
 import { AdminLayout } from "@/app/(admin)/admin-layout";
-import { ConfigurationPage } from "@/app/(admin)/configuration/configuration-page";
 import { AdminListingsPage } from "@/app/(admin)/listings/listings-page";
 import { OverviewPage } from "@/app/(admin)/overview/overview-page";
-import { ProvidersPage } from "@/app/(admin)/providers/providers-page";
 import { UserPage } from "@/app/(admin)/users/user-page";
 import { UsersPage } from "@/app/(admin)/users/users-page";
 import { ReportsPage } from "@/app/(admin)/reports/reports-page";
@@ -90,8 +88,6 @@ export function AppRoutes() {
         />
         <Route path={paths.admin.reports} element={<ReportsPage />} />
         <Route path={paths.admin.listings} element={<AdminListingsPage />} />
-        <Route path={paths.admin.providers} element={<ProvidersPage />} />
-        <Route path={paths.admin.configuration} element={<ConfigurationPage />} />
 
         <Route
           element={

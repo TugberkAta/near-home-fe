@@ -1,11 +1,13 @@
 import { AlertDialog, Button } from "@heroui/react";
 import { useState } from "react";
 import { useAuth } from "@/contexts/auth-hooks";
+import { apiErrorMessage } from "@/utils/api-error-message";
 
 export interface Confirmation {
   title: string;
   description: string;
   confirmLabel: string;
+  cancelLabel?: string;
   isDestructive?: boolean;
   action: () => Promise<unknown>;
 }
@@ -22,17 +24,17 @@ export function ConfirmDialog({
 }) {
   const { withSession } = useAuth();
   const [isRunning, setRunning] = useState(false);
-  const [hasError, setError] = useState(false);
+  const [error, setError] = useState("");
 
   const confirm = async () => {
     setRunning(true);
-    setError(false);
+    setError("");
     try {
       await withSession(confirmation.action);
       onDone();
       onClose();
-    } catch {
-      setError(true);
+    } catch (actionError) {
+      setError(apiErrorMessage(actionError));
       setRunning(false);
     }
   };
@@ -51,15 +53,15 @@ export function ConfirmDialog({
           </AlertDialog.Header>
           <AlertDialog.Body>
             <p>{confirmation.description}</p>
-            {hasError ? (
+            {error ? (
               <p role="alert" className="mt-3 text-danger">
-                That didn't work. Try again, or reload the page.
+                {error}
               </p>
             ) : null}
           </AlertDialog.Body>
           <AlertDialog.Footer>
             <Button variant="outline" isDisabled={isRunning} onPress={onClose}>
-              Cancel
+              {confirmation.cancelLabel ?? "Cancel"}
             </Button>
             <Button
               variant={confirmation.isDestructive ? "danger" : "primary"}

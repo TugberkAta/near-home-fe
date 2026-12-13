@@ -20,7 +20,7 @@ export function TextField({
     <div className={cn("flex flex-col gap-1.5", className)}>
       <label htmlFor={id} className="text-sm font-medium">
         {label}
-        {inputProps["aria-required"] ? (
+        {inputProps["aria-required"] || inputProps.required ? (
           <span aria-hidden className="ml-0.5 text-danger">
             *
           </span>

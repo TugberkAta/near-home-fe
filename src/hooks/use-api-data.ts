@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useAuth } from "@/contexts/auth-hooks";
+import { ApiError } from "@/utils/http";
 
 /**
  * Loads data from the API and loads it again when `key` changes. The previous
@@ -9,7 +10,11 @@ export function useApiData<T>(key: string, fetcher: () => Promise<T>) {
   const { withSession } = useAuth();
   const [version, setVersion] = useState(0);
   const [data, setData] = useState<T | null>(null);
-  const [settled, setSettled] = useState({ request: "", failed: false });
+  const [settled, setSettled] = useState({
+    request: "",
+    failed: false,
+    isNotFound: false,
+  });
   const request = `${version}:${key}`;
 
   const latest = useRef({ fetcher, withSession });
@@ -23,10 +28,12 @@ export function useApiData<T>(key: string, fetcher: () => Promise<T>) {
       (result) => {
         if (!isCurrent) return;
         setData(result);
-        setSettled({ request, failed: false });
+        setSettled({ request, failed: false, isNotFound: false });
       },
-      () => {
-        if (isCurrent) setSettled({ request, failed: true });
+      (error: unknown) => {
+        if (!isCurrent) return;
+        const isNotFound = error instanceof ApiError && error.status === 404;
+        setSettled({ request, failed: true, isNotFound });
       },
     );
     return () => {
@@ -40,6 +47,7 @@ export function useApiData<T>(key: string, fetcher: () => Promise<T>) {
     data,
     isLoading,
     hasError: !isLoading && settled.failed,
+    isNotFound: !isLoading && settled.isNotFound,
     reload: useCallback(() => setVersion((current) => current + 1), []),
   };
 }

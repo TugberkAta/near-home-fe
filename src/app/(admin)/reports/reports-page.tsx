@@ -4,6 +4,7 @@ import { ConfirmDialog, type Confirmation } from "@/components/confirm-dialog";
 import { DataTable } from "@/components/data-table";
 import { Page } from "@/components/page";
 import { StatusBadge } from "@/components/status-badge";
+import { StatusFilter } from "@/components/status-filter";
 import { useApiData } from "@/hooks/use-api-data";
 import { useTableFilters } from "@/hooks/use-table-filters";
 import getReports from "@/services/admin/getReports";
@@ -41,19 +42,12 @@ export function ReportsPage() {
       title="Reported listings"
       description="Unpublish the listing, or dismiss the report if nothing is wrong."
     >
-      <div role="group" aria-label="Report status" className="flex flex-wrap gap-2">
-        {Object.entries(STATUS_LABELS).map(([id, label]) => (
-          <Button
-            key={id}
-            size="sm"
-            variant={status === id ? "primary" : "outline"}
-            aria-pressed={status === id}
-            onPress={() => filters.update("status", id === "open" ? "" : id)}
-          >
-            {label}
-          </Button>
-        ))}
-      </div>
+      <StatusFilter
+        label="Report status"
+        options={STATUS_LABELS}
+        value={status}
+        onChange={(id) => filters.update("status", id === "open" ? "" : id)}
+      />
 
       <DataTable
         label="Reports"

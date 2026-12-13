@@ -1,5 +1,6 @@
 import { Button, cn } from "@heroui/react";
 import type { ReactNode } from "react";
+import { Pagination } from "@/components/pagination";
 
 export interface Column<Row> {
   header: string;
@@ -37,8 +38,6 @@ export function DataTable<Row>({
   onPageChange,
 }: DataTableProps<Row>) {
   if (hasError) return <LoadError onRetry={onRetry} />;
-
-  const pageCount = Math.max(1, Math.ceil(total / pageSize));
 
   return (
     <div aria-busy={isLoading} className="flex flex-col gap-3">
@@ -89,32 +88,12 @@ export function DataTable<Row>({
         </table>
       </div>
 
-      <div className="flex items-center justify-between gap-4 text-sm text-muted">
-        <span>{total} in total</span>
-        {pageCount > 1 || page > 1 ? (
-          <div className="flex items-center gap-3">
-            <Button
-              size="sm"
-              variant="outline"
-              isDisabled={page <= 1}
-              onPress={() => onPageChange(Math.min(page - 1, pageCount))}
-            >
-              Previous
-            </Button>
-            <span>
-              Page {page} of {pageCount}
-            </span>
-            <Button
-              size="sm"
-              variant="outline"
-              isDisabled={page >= pageCount}
-              onPress={() => onPageChange(page + 1)}
-            >
-              Next
-            </Button>
-          </div>
-        ) : null}
-      </div>
+      <Pagination
+        page={page}
+        total={total}
+        pageSize={pageSize}
+        onPageChange={onPageChange}
+      />
     </div>
   );
 }

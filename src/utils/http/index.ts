@@ -4,11 +4,18 @@ export class ApiError extends Error {
   readonly status: number;
   /** Validation messages by field, from the API's 400 responses. */
   readonly fields: Record<string, string>;
+  /** Why the API refused, from its 409 responses. */
+  readonly code: string;
 
-  constructor(status: number, fields: Record<string, string> = {}) {
+  constructor(
+    status: number,
+    fields: Record<string, string> = {},
+    code = "",
+  ) {
     super(`API request failed with status ${status}`);
     this.status = status;
     this.fields = fields;
+    this.code = code;
   }
 }
 
@@ -18,6 +25,11 @@ async function readFieldErrors(response: Response) {
   return Object.fromEntries(
     body.map(({ path, message }) => [String(path), String(message)]),
   );
+}
+
+async function readCode(response: Response) {
+  const body = await response.json().catch(() => null);
+  return String(body?.code ?? "");
 }
 
 async function request<T>(
@@ -42,6 +54,7 @@ async function request<T>(
     throw new ApiError(
       response.status,
       response.status === 400 ? await readFieldErrors(response) : {},
+      response.status === 409 ? await readCode(response) : "",
     );
   }
   return response.json() as Promise<T>;

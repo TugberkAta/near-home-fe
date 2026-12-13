@@ -17,6 +17,7 @@ export const admin = {
 export const listings = {
   getListings: () => "/listings",
   getListing: (listingId: number) => `/listings/${listingId}`,
+  postQuote: (listingId: number) => `/listings/${listingId}/quotes`,
   postReport: (listingId: number) => `/listings/${listingId}/reports`,
 };
 
@@ -31,6 +32,18 @@ export const provider = {
     `/provider/listings/${listingId}/pause`,
   workingHours: () => "/provider/working-hours",
   putBio: () => "/provider/bio",
+};
+
+export const quotes = {
+  getQuotes: () => "/quotes",
+  putAcceptance: (quoteId: number) => `/quotes/${quoteId}/acceptance`,
+  putDecline: (quoteId: number) => `/quotes/${quoteId}/decline`,
+};
+
+export const bookings = {
+  getBookings: () => "/bookings",
+  putStatus: (bookingId: number) => `/bookings/${bookingId}/status`,
+  postReview: (bookingId: number) => `/bookings/${bookingId}/review`,
 };
 
 export const users = {

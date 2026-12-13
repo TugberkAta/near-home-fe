@@ -15,19 +15,21 @@ import getListing from "@/services/listings/getListing";
 import postReport from "@/services/listings/postReport";
 import type { Listing } from "@/types/marketplace";
 import { paths } from "@/utils/paths";
+import { RequestQuoteDialog } from "./request-quote-dialog";
 
 function ServiceView({ listing }: { listing: Listing }) {
   const { user } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
-  const [isReporting, setReporting] = useState(false);
+  const [dialog, setDialog] = useState<"quote" | "report" | null>(null);
   const [isReported, setReported] = useState(false);
 
   const isOwn = user?.userId === listing.providerId;
+  const canRequest = !user || user.userType === "customer";
 
   // guests sign in first and come back here
-  const openReport = () => {
-    if (user) setReporting(true);
+  const open = (next: "quote" | "report") => {
+    if (user) setDialog(next);
     else navigate(paths.signIn, { state: { from: location.pathname } });
   };
 
@@ -65,6 +67,9 @@ function ServiceView({ listing }: { listing: Listing }) {
               count={listing.reviewCount}
             />
           </div>
+          {canRequest ? (
+            <Button onPress={() => open("quote")}>Request a quote</Button>
+          ) : null}
           {isOwn ? (
             <p className="text-sm text-muted">This is your listing.</p>
           ) : isReported ? (
@@ -72,7 +77,7 @@ function ServiceView({ listing }: { listing: Listing }) {
               Thanks, an administrator will review your report.
             </p>
           ) : (
-            <Button variant="ghost" size="sm" onPress={openReport}>
+            <Button variant="ghost" size="sm" onPress={() => open("report")}>
               <Flag aria-hidden className="size-4" />
               Report this listing
             </Button>
@@ -80,12 +85,19 @@ function ServiceView({ listing }: { listing: Listing }) {
         </section>
       </div>
 
-      {isReporting ? (
+      {dialog === "quote" ? (
+        <RequestQuoteDialog
+          listing={listing}
+          onClose={() => setDialog(null)}
+          onDone={() => navigate(paths.quotes)}
+        />
+      ) : null}
+      {dialog === "report" ? (
         <FormDialog
           title="Report this listing"
           description="Tell us what is inappropriate, misleading or wrong."
           submitLabel="Send report"
-          onClose={() => setReporting(false)}
+          onClose={() => setDialog(null)}
           onDone={() => setReported(true)}
           onSubmit={(form) =>
             postReport(listing.listingId, String(form.get("reason")).trim())

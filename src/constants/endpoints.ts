@@ -24,6 +24,15 @@ export const providers = {
   getProvider: (providerId: number) => `/providers/${providerId}`,
 };
 
+export const provider = {
+  listings: () => "/provider/listings",
+  listing: (listingId: number) => `/provider/listings/${listingId}`,
+  putListingPause: (listingId: number) =>
+    `/provider/listings/${listingId}/pause`,
+  workingHours: () => "/provider/working-hours",
+  putBio: () => "/provider/bio",
+};
+
 export const users = {
   putUserDetails: () => "/edit/user",
 };

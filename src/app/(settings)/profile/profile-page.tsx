@@ -12,6 +12,7 @@ import {
   userDisplayName,
   userInitials,
   userRoleLabel,
+  usesAdminPanel,
 } from "@/utils/user-display";
 import { PasswordPanel } from "./password-panel";
 
@@ -51,7 +52,7 @@ type ProfileFormValues = z.infer<ReturnType<typeof profileSchema>>;
 function ProfileForm({ user }: { user: User }) {
   const { updateUser } = useAuth();
   const [saved, setSaved] = useState(false);
-  const takesBookings = user.userType !== "admin";
+  const takesBookings = !usesAdminPanel(user);
 
   const {
     register,

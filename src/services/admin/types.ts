@@ -38,9 +38,42 @@ export interface AdminUser {
   firstName: string;
   lastName: string;
   email: string;
+  phoneNumber: string | null;
   userType: UserRole;
   suspendedAt: string | null;
   createdAt: string;
+}
+
+export interface UserTotals {
+  quotesRequested: number;
+  customerBookings: number;
+  reviewsWritten: number;
+  listings: number;
+  quotesReceived: number;
+  providerBookings: number;
+  reviewsReceived: number;
+  averageRating: number | null;
+  reportsReceived: number;
+  reportsSent: number;
+  reportsResolved: number;
+}
+
+export type UserEventType =
+  | "listing_created"
+  | "quote_requested"
+  | "quote_accepted"
+  | "quote_declined"
+  | "booking_completed"
+  | "booking_cancelled"
+  | "review_written"
+  | "listing_reported"
+  | "report_dismissed"
+  | "report_actioned";
+
+export interface UserEvent {
+  type: UserEventType;
+  listingTitle: string;
+  occurredAt: string;
 }
 
 export interface AdminListing {

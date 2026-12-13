@@ -4,6 +4,7 @@ import { ConfigurationPage } from "@/app/(admin)/configuration/configuration-pag
 import { AdminListingsPage } from "@/app/(admin)/listings/listings-page";
 import { OverviewPage } from "@/app/(admin)/overview/overview-page";
 import { ProvidersPage } from "@/app/(admin)/providers/providers-page";
+import { UserPage } from "@/app/(admin)/users/user-page";
 import { UsersPage } from "@/app/(admin)/users/users-page";
 import { ReportsPage } from "@/app/(admin)/reports/reports-page";
 import { SignInPage } from "@/app/(auth)/sign-in/sign-in-page";
@@ -101,6 +102,7 @@ export function AppRoutes() {
         >
           <Route path={paths.admin.overview} element={<OverviewPage />} />
           <Route path={paths.admin.users} element={<UsersPage />} />
+          <Route path={paths.admin.user(":userId")} element={<UserPage />} />
         </Route>
       </Route>
 

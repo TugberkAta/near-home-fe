@@ -18,6 +18,7 @@ export const paths = {
     index: "/admin",
     overview: "/admin/overview",
     users: "/admin/users",
+    user: (userId: number | string) => `/admin/users/${userId}`,
     reports: "/admin/reports",
     listings: "/admin/listings",
     providers: "/admin/providers",

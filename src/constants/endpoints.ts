@@ -14,6 +14,16 @@ export const admin = {
     `/admin/reports/${reportId}/dismissal`,
 };
 
+export const listings = {
+  getListings: () => "/listings",
+  getListing: (listingId: number) => `/listings/${listingId}`,
+  postReport: (listingId: number) => `/listings/${listingId}/reports`,
+};
+
+export const providers = {
+  getProvider: (providerId: number) => `/providers/${providerId}`,
+};
+
 export const users = {
   putUserDetails: () => "/edit/user",
 };

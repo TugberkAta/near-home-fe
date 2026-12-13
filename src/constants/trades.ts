@@ -1,4 +1,4 @@
-/** Trades named in the SRS. Replace with the API's list once it exists. */
+/** Trades named in the SRS; the API accepts the same ids. */
 export const TRADES = [
   { id: "plumbing", label: "Plumbing" },
   { id: "electrical", label: "Electrical" },

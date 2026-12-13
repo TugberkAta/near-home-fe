@@ -10,8 +10,10 @@ import { SignInPage } from "@/app/(auth)/sign-in/sign-in-page";
 import { BookingsPage } from "@/app/(customer)/bookings/bookings-page";
 import { CustomerLayout } from "@/app/(customer)/customer-layout";
 import { HomePage } from "@/app/(customer)/home/home-page";
+import { ProviderProfilePage } from "@/app/(customer)/provider-profile/provider-profile-page";
 import { QuotesPage } from "@/app/(customer)/quotes/quotes-page";
 import { ReviewsPage } from "@/app/(customer)/reviews/reviews-page";
+import { ServicePage } from "@/app/(customer)/services/service-page";
 import { ServicesPage } from "@/app/(customer)/services/services-page";
 import { ProviderDashboardPage } from "@/app/(provider)/dashboard/dashboard-page";
 import { ProviderListingsPage } from "@/app/(provider)/listings/listings-page";
@@ -42,6 +44,11 @@ export function AppRoutes() {
         {/* Public: the SRS asks for sign-in only before booking or managing */}
         <Route path={paths.home} element={<HomePage />} />
         <Route path={paths.services} element={<ServicesPage />} />
+        <Route path={paths.service(":listingId")} element={<ServicePage />} />
+        <Route
+          path={paths.providerProfile(":providerId")}
+          element={<ProviderProfilePage />}
+        />
 
         <Route
           element={

@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Navigate } from "react-router-dom";
+import { Navigate, useLocation } from "react-router-dom";
 import { useAuth } from "@/contexts/auth-hooks";
 import { adminHomePath } from "@/panels/admin/visible-navigation";
 import type { UserRole } from "@/types/user";
@@ -28,7 +28,14 @@ export function RequireAuth({
 
 export function GuestOnly({ children }: { children: ReactNode }) {
   const { user } = useAuth();
-  return user ? <Navigate to={homePathForUser(user)} replace /> : <>{children}</>;
+  // set by pages that send a guest to sign in and want them back
+  const returnPath: string | undefined = useLocation().state?.from;
+
+  return user ? (
+    <Navigate to={returnPath ?? homePathForUser(user)} replace />
+  ) : (
+    <>{children}</>
+  );
 }
 
 export function AdminHomeRedirect() {

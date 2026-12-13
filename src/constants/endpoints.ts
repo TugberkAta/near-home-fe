@@ -48,6 +48,12 @@ export const bookings = {
   postReview: (bookingId: number) => `/bookings/${bookingId}/review`,
 };
 
+export const notifications = {
+  getNotifications: () => "/notifications",
+  putAllRead: () => "/notifications/read",
+  putRead: (notificationId: number) => `/notifications/${notificationId}/read`,
+};
+
 export const users = {
   putUserDetails: () => "/edit/user",
 };

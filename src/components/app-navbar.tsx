@@ -1,5 +1,6 @@
-import { ArrowLeft, Bell, Menu, PanelLeft, ShieldCheck } from "lucide-react";
+import { ArrowLeft, Menu, PanelLeft, ShieldCheck } from "lucide-react";
 import { Link } from "react-router-dom";
+import { NotificationsMenu } from "@/components/notifications-menu";
 import { ProfileMenu } from "@/components/profile-menu";
 import { ServiceSearch } from "@/components/service-search";
 import { useAppLayout } from "@/contexts/app-layout-hooks";
@@ -69,13 +70,7 @@ export function AppNavbar({ panel }: { panel: Panel }) {
 
         {user ? (
           <>
-            <Link
-              to={paths.settings.notifications}
-              className={iconButtonClassName}
-              aria-label="Notifications"
-            >
-              <Bell className="size-5" />
-            </Link>
+            <NotificationsMenu className={iconButtonClassName} />
             {isConsole ? (
               <Link
                 to={paths.services}

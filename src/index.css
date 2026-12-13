@@ -12,6 +12,10 @@
   --color-navbar: var(--navbar);
   --color-brand: var(--brand);
   --color-brand-foreground: var(--brand-foreground);
+  --color-link: var(--link);
+  --color-unread: var(--unread);
+  --color-tile: var(--tile);
+  --color-tile-foreground: var(--tile-foreground);
 }
 
 :root {
@@ -26,6 +30,10 @@
   --avatar: #c5cbc8;
   --brand: #a3c983;
   --brand-foreground: #1a2c26;
+  --link: #3d6b52;
+  --unread: #f6f8f0;
+  --tile: #ecefe9;
+  --tile-foreground: #5a665c;
   --sidebar-width: 17.5rem;
   --sidebar-width-collapsed: 4rem;
 }

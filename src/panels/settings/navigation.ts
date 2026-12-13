@@ -10,7 +10,7 @@ export function settingsSidebarNavigation(user: User | null): NavSection[] {
       id: "back",
       items: [
         {
-          title: user?.userType === "provider" ? "Back to panel" : "Back to home",
+          title: user?.userType === "provider" ? "Back to panel" : "Back to services",
           // always the main screen, also for admins
           url: portalPathForUser(user),
           icon: ArrowLeft,

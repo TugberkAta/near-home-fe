@@ -1,4 +1,4 @@
-import { CalendarCheck, Home, MessageSquareQuote, Search, Star } from "lucide-react";
+import { CalendarCheck, MessageSquareQuote, Search, Star } from "lucide-react";
 import type { NavSection } from "@/panels/types";
 import { paths } from "@/utils/paths";
 
@@ -8,7 +8,6 @@ export const publicSidebarNavigation: NavSection[] = [
     id: "discover",
     title: "Discover",
     items: [
-      { title: "Home", url: paths.home, icon: Home, exact: true },
       { title: "Find services", url: paths.services, icon: Search },
     ],
   },

@@ -1,5 +1,4 @@
 export const paths = {
-  home: "/",
   services: "/services",
   service: (listingId: number | string) => `/services/${listingId}`,
   providerProfile: (providerId: number | string) => `/providers/${providerId}`,

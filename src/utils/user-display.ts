@@ -28,7 +28,7 @@ export function usesAdminPanel(user: User | null) {
 
 /** The main screen outside the admin console. */
 export function portalPathForUser(user: User | null) {
-  return user?.userType === "provider" ? paths.provider.index : paths.home;
+  return user?.userType === "provider" ? paths.provider.index : paths.services;
 }
 
 /** Where the user lands after signing in. */

@@ -9,7 +9,6 @@ import { ReportsPage } from "@/app/(admin)/reports/reports-page";
 import { SignInPage } from "@/app/(auth)/sign-in/sign-in-page";
 import { BookingsPage } from "@/app/(customer)/bookings/bookings-page";
 import { CustomerLayout } from "@/app/(customer)/customer-layout";
-import { HomePage } from "@/app/(customer)/home/home-page";
 import { ProviderProfilePage } from "@/app/(customer)/provider-profile/provider-profile-page";
 import { QuotesPage } from "@/app/(customer)/quotes/quotes-page";
 import { ReviewsPage } from "@/app/(customer)/reviews/reviews-page";
@@ -42,7 +41,6 @@ export function AppRoutes() {
 
       <Route element={<CustomerLayout />}>
         {/* Public: the SRS asks for sign-in only before booking or managing */}
-        <Route path={paths.home} element={<HomePage />} />
         <Route path={paths.services} element={<ServicesPage />} />
         <Route path={paths.service(":listingId")} element={<ServicePage />} />
         <Route
@@ -117,7 +115,7 @@ export function AppRoutes() {
         <Route path={paths.settings.notifications} element={<NotificationsPage />} />
       </Route>
 
-      <Route path="*" element={<Navigate to={paths.home} replace />} />
+      <Route path="*" element={<Navigate to={paths.services} replace />} />
     </Routes>
   );
 }

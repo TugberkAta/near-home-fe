@@ -78,7 +78,7 @@ export function AppNavbar({ panel }: { panel: Panel }) {
             </Link>
             {isConsole ? (
               <Link
-                to={paths.home}
+                to={paths.services}
                 aria-label="Back to portal"
                 className={panelLinkClassName}
               >

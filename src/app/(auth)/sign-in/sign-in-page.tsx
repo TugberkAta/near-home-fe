@@ -75,7 +75,7 @@ export function SignInPage() {
           </Button>
         </form>
 
-        <Link to={paths.home} className="text-sm font-medium underline">
+        <Link to={paths.services} className="text-sm font-medium underline">
           Browse without signing in
         </Link>
       </div>

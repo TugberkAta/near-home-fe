@@ -16,5 +16,5 @@ export function visibleAdminNavigation(user: User | null): NavSection[] {
 }
 
 export function adminHomePath(user: User | null) {
-  return visibleAdminNavigation(user)[0]?.items[0]?.url ?? paths.home;
+  return visibleAdminNavigation(user)[0]?.items[0]?.url ?? paths.services;
 }

@@ -18,19 +18,29 @@ function StatTile({
   to,
 }: {
   label: string;
-  value: number;
+  value: number | string;
   detail: string;
-  to: string;
+  /** Leave out when there is no page behind the number. */
+  to?: string;
 }) {
-  return (
-    <Link
-      to={to}
-      className="rounded-2xl border border-border bg-surface p-5 transition-colors hover:bg-surface-secondary"
-    >
+  const className = "rounded-2xl border border-border bg-surface p-5";
+  const content = (
+    <>
       <p className="text-sm text-muted">{label}</p>
       <p className="mt-1 text-3xl font-semibold">{value.toLocaleString("en")}</p>
       <p className="mt-1 text-sm text-muted">{detail}</p>
+    </>
+  );
+
+  return to ? (
+    <Link
+      to={to}
+      className={`${className} transition-colors hover:bg-surface-secondary`}
+    >
+      {content}
     </Link>
+  ) : (
+    <div className={className}>{content}</div>
   );
 }
 
@@ -75,15 +85,17 @@ function Breakdown({
 }
 
 function StatsView({ stats }: { stats: Stats }) {
-  const { usersByRole, listingsByTrade, reports } = stats;
+  const { usersByRole, listingsByTrade, reports, quotes, bookings, reviews } =
+    stats;
   const suspended = sum(usersByRole.map((role) => role.suspended));
   const joined = sum(usersByRole.map((role) => role.joinedLast30Days));
   const listings = sum(listingsByTrade.map((trade) => trade.total));
+  const published = sum(listingsByTrade.map((trade) => trade.published));
   const unpublished = sum(listingsByTrade.map((trade) => trade.unpublished));
 
   return (
     <>
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         <StatTile
           label="Users"
           value={sum(usersByRole.map((role) => role.total))}
@@ -98,8 +110,8 @@ function StatsView({ stats }: { stats: Stats }) {
         />
         <StatTile
           label="Published listings"
-          value={listings - unpublished}
-          detail={`${unpublished} unpublished`}
+          value={published}
+          detail={`${unpublished} unpublished, ${listings - published - unpublished} hidden`}
           to={`${paths.admin.listings}?status=published`}
         />
         <StatTile
@@ -107,6 +119,16 @@ function StatsView({ stats }: { stats: Stats }) {
           value={reports.open}
           detail={`${reports.total} received in total`}
           to={paths.admin.reports}
+        />
+        <StatTile
+          label="Bookings"
+          value={bookings.total}
+          detail={`From ${quotes.total} quote requests`}
+        />
+        <StatTile
+          label="Average rating"
+          value={reviews.averageRating?.toFixed(1) ?? "–"}
+          detail={`${reviews.total} ${reviews.total === 1 ? "review" : "reviews"}`}
         />
       </div>
       <div className="grid items-start gap-4 lg:grid-cols-2">
@@ -127,6 +149,24 @@ function StatsView({ stats }: { stats: Stats }) {
             label: tradeLabel(trade.trade),
             value: trade.total,
           }))}
+        />
+        <Breakdown
+          title="Quotes by status"
+          emptyMessage="No quotes yet."
+          items={[
+            { id: "requested", label: "Requested", value: quotes.requested },
+            { id: "accepted", label: "Accepted", value: quotes.accepted },
+            { id: "declined", label: "Declined", value: quotes.declined },
+          ]}
+        />
+        <Breakdown
+          title="Bookings by status"
+          emptyMessage="No bookings yet."
+          items={[
+            { id: "confirmed", label: "Confirmed", value: bookings.confirmed },
+            { id: "completed", label: "Completed", value: bookings.completed },
+            { id: "cancelled", label: "Cancelled", value: bookings.cancelled },
+          ]}
         />
       </div>
     </>

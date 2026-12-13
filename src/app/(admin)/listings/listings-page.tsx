@@ -24,7 +24,7 @@ export function AdminListingsPage() {
   );
 
   return (
-    <Page title="All listings" description="Published and unpublished listings.">
+    <Page title="All listings" description="Published, unpublished and hidden listings.">
       <div className="flex flex-wrap gap-3">
         <SearchFilter
           label="Search title, area or provider"
@@ -35,7 +35,11 @@ export function AdminListingsPage() {
           label="Status"
           allLabel="Any status"
           value={filters.get("status")}
-          options={{ published: "Published", unpublished: "Unpublished" }}
+          options={{
+            published: "Published",
+            unpublished: "Unpublished",
+            hidden: "Hidden",
+          }}
           onChange={(value) => filters.update("status", value)}
         />
       </div>
@@ -71,8 +75,15 @@ export function AdminListingsPage() {
             cell: (listing) =>
               listing.unpublishedAt ? (
                 <StatusBadge tone="neutral">Unpublished</StatusBadge>
-              ) : (
+              ) : listing.isVisible ? (
                 <StatusBadge tone="positive">Published</StatusBadge>
+              ) : (
+                <>
+                  <StatusBadge tone="attention">Hidden</StatusBadge>
+                  <p className="mt-1 text-muted">
+                    Paused, or provider suspended
+                  </p>
+                </>
               ),
           },
           {

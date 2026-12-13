@@ -11,8 +11,26 @@ export interface Stats {
     suspended: number;
     joinedLast30Days: number;
   }[];
-  listingsByTrade: { trade: string; total: number; unpublished: number }[];
+  listingsByTrade: { 
+    trade: string;
+    total: number;
+    published: number;
+    unpublished: number;
+  }[];
   reports: { total: number; open: number };
+  quotes: {
+    total: number;
+    requested: number;
+    accepted: number;
+    declined: number;
+  };
+  bookings: {
+    total: number;
+    confirmed: number;
+    completed: number;
+    cancelled: number;
+  };
+  reviews: { total: number; averageRating: number | null };
 }
 
 export interface AdminUser {
@@ -32,6 +50,8 @@ export interface AdminListing {
   area: string;
   priceGuide: string;
   unpublishedAt: string | null;
+  /** 0 when unpublished, paused, or the provider is suspended. */
+  isVisible: 0 | 1;
   createdAt: string;
   providerName: string;
   openReports: number;

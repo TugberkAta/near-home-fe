@@ -12,8 +12,9 @@ cp .env.example .env
 npm run dev
 ```
 
-Start the API in `near-home-be` first (`xx run`). Its seed users are in
-`database/seed-data.sql`, one for each role.
+Start the API first, following the readme in
+[near-home-be](https://github.com/TugberkAta/near-home-be). Its sample accounts
+are in that repository's `db/seed.sql`, one or more for each role.
 
 ## Structure
 
